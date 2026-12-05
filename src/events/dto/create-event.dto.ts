@@ -44,6 +44,7 @@ export class CreateEventDto {
   capacity: number;
 
   @IsOptional()
+  @IsString()
   @MaxLength(500)
   description?: string;
 }

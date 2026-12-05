@@ -35,6 +35,20 @@ export class EventsController {
   //   PATCH  /events/:id   body: UpdateEventDto      -> 200 and the updated event
   //   DELETE /events/:id                             -> 204 and no body (@HttpCode(204))
   // Use ParseIntPipe on :id, like findOne above.
-}
 
-void [Body, Delete, HttpCode, Patch, Post, CreateEventDto, UpdateEventDto];
+  @Post()
+  create(@Body() dto: CreateEventDto) {
+    return this.events.create(dto);
+  }
+
+  @Patch(':id')
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateEventDto) {
+    return this.events.update(id, dto);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.events.remove(id);
+  }
+}
